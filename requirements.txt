@@ -1,0 +1,17 @@
+streamlit
+pillow
+pytesseract
+sentence-transformers
+faiss-cpu
+openai
+python-dotenv
+tqdm
+requests
+torch
+transformers[torch]
+fastapi
+uvicorn
+pydantic
+python-multipart
+groq
+google-generativeai

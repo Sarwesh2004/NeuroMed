@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* TRUSTED CLINICAL THEME - Light Mode */
+    /* Background: Very Light Cool Grey */
+    --background: 210 40% 98%;
+    /* Foreground: Slate 900 */
+    --foreground: 222 47% 11%;
+    
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* Primary: Trusted Teal (Teal 700) - #0F766E */
+    --primary: 176 61% 33%;
+    --primary-foreground: 0 0% 98%;
+    
+    /* Secondary: Slate 100 */
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222 47% 11%;
+    
+    /* Muted: Slate 100 */
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215 16% 47%;
+    
+    /* Accent: Slate 100 (hover effects) */
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222 47% 11%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    
+    /* Borders: Slate 200 */
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    
+    --ring: 176 61% 33%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* TRUSTED CLINICAL THEME - Dark Mode */
+    /* Background: Deep Teal-Slate */
+    --background: 200 50% 10%;
+    --foreground: 210 40% 98%;
+    
+    --card: 200 50% 12%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 200 50% 10%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Primary: Bright Teal (Teal 500) - #14B8A6 */
+    --primary: 173 80% 40%;
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 200 30% 20%;
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 200 30% 20%;
+    --muted-foreground: 215 20% 65%;
+    
+    --accent: 200 30% 20%;
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 200 30% 20%;
+    --input: 200 30% 20%;
+    
+    --ring: 173 80% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body {
+    background: transparent !important;
+  }
+
+  body {
+    @apply text-foreground;
+  }
+}
+
+/* Custom glassmorphism styles - Enhanced for holographic theme */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+}
+
+.dark .glass {
+  background: rgba(20, 0, 40, 0.3);
+  border: 1px solid rgba(255, 100, 255, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(100, 0, 255, 0.1);
+}
+
+/* Animated gradient text */
+.gradient-text {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 dark:from-cyan-400 dark:via-fuchsia-400 dark:to-pink-400;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary;
+}
+
+/* Animated gradient orbs - Holographic Theme */
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.5;
+  animation: float 20s ease-in-out infinite;
+}
+
+.gradient-orb-1 {
+  width: 800px;
+  height: 800px;
+  background: linear-gradient(180deg, rgba(236, 72, 153, 0.4) 0%, rgba(168, 85, 247, 0.3) 100%);
+  /* Hot Pink to Purple */
+  top: -300px;
+  left: -250px;
+  animation-delay: 0s;
+}
+
+.gradient-orb-2 {
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.4) 0%, rgba(59, 130, 246, 0.3) 100%);
+  /* Cyan to Blue */
+  bottom: -200px;
+  right: -150px;
+  animation-delay: -7s;
+}
+
+.gradient-orb-3 {
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(180deg, rgba(192, 38, 211, 0.35) 0%, rgba(236, 72, 153, 0.25) 100%);
+  /* Fuchsia gradient */
+  top: 35%;
+  right: 10%;
+  animation-delay: -12s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translate(40px, -40px) scale(1.1) rotate(90deg);
+  }
+  50% {
+    transform: translate(-30px, 30px) scale(0.9) rotate(180deg);
+  }
+  75% {
+    transform: translate(25px, 15px) scale(1.05) rotate(270deg);
+  }
+}
+
+/* Typing indicator */
+.typing-dot {
+  animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-8px);
+    opacity: 1;
+  }
+}
+
+/* Confidence meter */
+.confidence-ring {
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.confidence-ring circle {
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* Shimmer loading effect */
+.shimmer {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Feature card hover - Enhanced holographic effect */
+.feature-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 100, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.feature-card:hover::before {
+  left: 100%;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 20px 50px -10px rgba(236, 72, 153, 0.5),
+              0 0 20px rgba(168, 85, 247, 0.3);
+  border-color: rgba(236, 72, 153, 0.5);
+}
+
+/* Holographic shimmer effect */
+@keyframes holographic-shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(236, 72, 153, 0.1) 25%,
+      rgba(168, 85, 247, 0.15) 50%,
+      rgba(34, 211, 238, 0.1) 75%,
+      transparent 100%);
+  background-size: 200% 100%;
+  animation: holographic-shimmer 2s infinite;
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(236, 72, 153, 0.8),
+                0 0 60px rgba(168, 85, 247, 0.4);
+  }
+}
